@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Small Adjustments</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <!-- full-screen background video -->
+  <video class="bg" autoplay muted loop playsinline preload="auto">
+    <source src="assets/bg.mp4" type="video/mp4">
+  </video>
+
+  <!-- bottom-left status block. Collapsed = three lines; scrolling expands each
+       section to reveal its content (see assets/scroll.js). -->
+  <div class="corner" id="corner">
+
+    <!-- ── 1 · Summer (head stays put; "More info" opens the detail below) ── -->
+    <section class="sect sect--summer">
+      <div class="sect-head">
+        <span class="brand-title">Sign up for Summer</span>
+        <a class="cta" href="mailto:tyrone13watson@gmail.com" aria-label="Email to sign up for Summer">
+          <span class="cta-label">Join</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+        </a>
+        <button class="btn" type="button" id="summerMore" aria-expanded="false">
+          <span>More info</span>
+        </button>
+      </div>
+      <div class="sect-body">
+        <p class="blurb">A seasonal series that moves slower, without the intensity of training.
+          We meet weekly to practice and study the season through the elements, metaphor, yoga, and
+          literature.</p>
+      </div>
+    </section>
+
+    <!-- everything below the Summer head — collapses away when the detail opens -->
+    <div class="below-summer"><div class="bs-inner">
+
+      <!-- ── 2 · Classes ──────────────────────────────────────── -->
+      <section class="sect">
+        <div class="sect-head">
+          <span class="next" data-next>—</span>
+          <a class="cta" href="https://www.thestudio.yoga/home-practice-immersion" target="_blank" rel="noopener" aria-label="View class">
+            <span class="cta-label">Join</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+          </a>
+        </div>
+        <div class="sect-body">
+          <ul class="classes">
+            <li>
+              <span class="next">The Studio — Mon · 6pm CET / 12pm ET</span>
+              <a class="cta" href="https://www.thestudio.yoga/home-practice-immersion" target="_blank" rel="noopener" aria-label="Join The Studio, Monday">
+                <span class="cta-label">Join</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+              </a>
+            </li>
+            <li>
+              <span class="next">The Studio — Wed · 6pm CET / 12pm ET</span>
+              <a class="cta" href="https://www.thestudio.yoga/home-practice-immersion" target="_blank" rel="noopener" aria-label="Join The Studio, Wednesday">
+                <span class="cta-label">Join</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+              </a>
+            </li>
+            <li>
+              <span class="next">Tenon — Fri · 6pm CET / 12pm ET</span>
+              <a class="cta" href="https://www.thestudio.yoga/home-practice-immersion" target="_blank" rel="noopener" aria-label="Join Tenon, Friday">
+                <span class="cta-label">Join</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ── 3 · Privates ─────────────────────────────────────── -->
+      <section class="sect">
+        <div class="sect-head privates-head">
+          <span class="time"><span class="hh">--</span><span class="colon">:</span><span class="mm">--</span></span>
+          <span class="privates-label">For privates, email</span>
+          <span class="dot" aria-hidden="true"></span>
+          <a class="email" href="mailto:tyrone13watson@gmail.com">tyrone13watson@gmail.com</a>
+        </div>
+        <div class="sect-body">
+          <p class="blurb">Privates can cover a lot of ground — personal practice, body reading,
+            face reading, theory, and teaching mentorship. Sessions are one-on-one, online or in
+            person.</p>
+        </div>
+      </section>
+
+    </div></div>
+
+    <!-- button row: sits at the foot when open; becomes the header in About mode -->
+    <div class="actions">
+      <button class="btn btn--ghost" type="button" id="aboutTy" aria-expanded="false"><span>About Ty</span></button>
+      <a class="btn btn--ghost" href="https://tywatson.substack.com/" target="_blank" rel="noopener"><span>Newsletter</span></a>
+      <a class="btn btn--ghost" href="https://instagram.com/tywtsn" target="_blank" rel="noopener"><span>Instagram</span></a>
+    </div>
+
+    <!-- Summer detail — hidden until "More info"; scrolls inside the panel -->
+    <div class="summer-detail"><div class="sd-inner">
+      <p class="wd-sub">Tuesdays at 6pm Paris (12pm Eastern)<br>July 21 – Aug 11, 2026</p>
+
+      <p class="dp">In seasonal theory, summer corresponds to the element of Fire: visible, available
+        and expressive. Summer asks us to move out into the world, and it demands our generosity and
+        boundaries in equal measure. It gives us contact with our desires, with what is working and
+        what isn’t. Relationships, creativity, joy and exhaustion are revealed by summer’s fiery
+        nature.</p>
+
+      <p class="dp">This four-week Summer Series focuses on how to connect with the season as it
+        happens. We’ll explore summer through physical practice, breath work, and elemental theory,
+        drawing on culture, literature, myth, and metaphor.</p>
+
+      <p class="dh">This series includes</p>
+      <ul class="dlist">
+        <li>Weekly summer practice and breath work (Tuesdays 6pm Paris)</li>
+        <li>Weekly “common room” conversations (following each practice)</li>
+        <li>Summer theory workshop (weekend date TBC)</li>
+        <li>One 60 min online private session</li>
+        <li>Reading and correspondence throughout the month</li>
+      </ul>
+
+      <p class="dp"><strong>Common rooms</strong> are communal, to gather after class and ask
+        questions, swap ideas and share observations. Come for a few minutes or the whole hour.
+        Every week there will be a prompt or question that structures our conversation.</p>
+
+      <p class="dp">The <strong>summer workshop</strong> is our broader seasonal map: the myths and
+        metaphors of summer, and how to tune yourself more imaginatively to the season.</p>
+
+      <p class="dp">One <strong>online private session</strong> is included and scheduled during the
+        month. This is for personal practice, clarifying theory, or refining your teaching.</p>
+
+      <p class="dp">Each season stands alone and you don’t need previous seasons to join, but
+        returning students will find threads that continue. This is for practitioners, teachers, and
+        anyone interested in developing seasonal literacy.</p>
+    </div></div>
+
+    <!-- pinned to the bottom of the panel while the detail scrolls -->
+    <p class="summer-foot">Four weeks online · Jul 21 to Aug 11 · €400 · Limited space</p>
+
+    <!-- About detail — hidden until "About Ty"; the button row above becomes its header -->
+    <div class="about-detail"><div class="ad-inner">
+      <p class="dp">Ty is a yoga teacher based in Paris. His work integrates clear thinking with
+        grounded, embodied practice.</p>
+
+      <p class="dp">He has taught private sessions, classes, workshops, trainings and retreats
+        internationally, in Los Angeles, Seattle, Boston, New York, Toronto, Berlin, Italy and Cape
+        Town. He currently teaches in person in Paris and online with The Studio and Skyting.</p>
+
+      <p class="dp">Ty grounds heady, esoteric material with a practical physical practice that
+        supports wellbeing, curiosity and self-reflection. Lensed through the Katonah Yoga® canon, his
+        teaching blends techniques from Hatha yoga, Daoist philosophy and the theoretical components
+        of Chinese Medicine.</p>
+
+      <p class="dp">Ty incorporates metaphor and wide-ranging cultural references into his teaching.
+        He is passionate about how language helps us communicate, reconcile dilemmas and tell stories.
+        He believes that a teacher’s role is not to fix but to re-orient. He considers the cultivation
+        and teaching of a practice part of living an artful life.</p>
+
+      <p class="dp">Ty is a certified Katonah Yoga® teacher, E-RYT200 and Yoga Alliance Continuing
+        Education Provider. He lives in Paris with his husband and their dog.</p>
+
+      <p class="dp">He welcomes inquiries for private sessions, collaborations, and workshops. Contact
+        him over email <a href="mailto:tyrone13watson@gmail.com">tyrone13watson@gmail.com</a>.</p>
+
+      <p class="about-note">Katonah Yoga® is a syncretic Hatha yoga practice developed by Nevine
+        Michaan over 40 years. She and her teachers incorporate classical Hatha yoga with Taoist
+        theory, geometry, magic, mythology, metaphor, and imagination — in a practical framework
+        designed to potentiate personal and communal well-being. Framing the practice, maps of time
+        and personal space are defined and refined. Themes using asana as origami, manipulating form
+        for function, and developing a sense of personal measure are incorporated in Katonah Yoga
+        practices.</p>
+
+      <p class="about-note">Katonah Yoga is organized around three principles of esoteric dialogue:
+        all polarities are mediated by trinity; the universe has pattern, pattern belies intelligence;
+        by virtue of repetition there is potential for insight. Disciplined techniques are organized
+        for revelation through revolutions.</p>
+
+      <p class="dfoot-line"><strong>Katonah Yoga Center</strong><br>For information regarding
+        liability, terms and conditions, please visit:
+        <a href="https://tywatsonyoga.com/terms" target="_blank" rel="noopener">tywatsonyoga.com/terms</a></p>
+    </div></div>
+
+  </div>
+
+  <script src="assets/clock.js"></script>
+  <script src="assets/scroll.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* Small Adjustments — home page
+   Full-screen background video + a tiny status block bottom-right.
+   The text uses a blend "burn" so it has no solid colour of its own — it just
+   pushes the contrast of the video behind it. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  /* macOS Safari tints its toolbar from the root background-color (not the
+     theme-color meta, which is the iOS path). The fixed video covers this, so
+     it only shows as the Safari chrome colour + the blurred-edge fallback. */
+  background: #7c7c7a;
+  overflow: hidden;
+}
+
+/* background video, covers the viewport.
+   Gently blurred by default; sharpens when the text is hovered (see bottom). */
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;    /* fallback */
+  height: 100lvh;   /* large viewport — reaches behind iOS Safari's top/bottom bars */
+  object-fit: cover;
+  z-index: 0;
+  filter: blur(16px);
+  /* overscan so the blur's soft edges fall OFF-screen instead of fading to the
+     black body behind (which was causing dark edges). */
+  transform: scale(1.12);
+  transition: filter .45s ease, transform .45s ease;
+}
+
+/* tiny status block, bottom-left */
+.corner {
+  position: fixed;
+  left: 18px;
+  bottom: 16px;
+  z-index: 1;
+  text-align: left;
+  font-family: "Courier New", Courier, monospace;  /* typewriter */
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  color: #808080;   /* grey, so the blend brightens FROM the video (not flat white) */
+
+  /* "burn": the text is a lighter, more contrasted version of whatever is behind
+     it. color-dodge brightens the video by the text's grey value, so the text
+     reads as a glowing/highlighted version of the footage rather than darkening it.
+     Tunable — text colour (darker grey = subtler) and blend
+     (try: screen · lighten · plus-lighter for softer; hard-light for punchier). */
+  mix-blend-mode: color-dodge;
+  transition: filter .45s ease, height .5s ease;
+
+  max-width: 36em;
+}
+
+/* expanded: scroll is hijacked to open this into a reading panel (see scroll.js).
+   It grows upward from the bottom; if it outgrows the viewport it scrolls inside. */
+.corner.is-open {
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;          /* hide scrollbar, keep scroll */
+}
+.corner.is-open::-webkit-scrollbar { display: none; }
+
+/* ── sections ─────────────────────────────────────────────────── */
+.sect-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; }
+.brand-title { font-weight: 700; }
+
+/* a thin rule appears between sections only once opened */
+.sect + .sect {
+  border-top: 1px solid currentColor;
+  border-color: transparent;
+  margin-top: 0; padding-top: 0;
+  transition: border-color .4s ease, margin .45s ease, padding .45s ease;
+}
+.is-open .sect + .sect { border-color: currentColor; margin-top: 12px; padding-top: 12px; }
+
+/* the block holding everything beneath the Summer head. It carries the rule that
+   used to sit between Summer and Classes, and it collapses + fades + drops away
+   when the Summer detail opens. */
+.below-summer {
+  display: grid; grid-template-rows: 1fr; opacity: 1;
+  border-top: 1px solid transparent;
+  margin-top: 0; padding-top: 0; transform: none;
+  transition: grid-template-rows .5s ease, opacity .4s ease, transform .5s ease,
+              border-color .4s ease, margin .45s ease, padding .45s ease;
+}
+.below-summer > .bs-inner { overflow: hidden; min-height: 0; }
+.is-open .below-summer { border-color: currentColor; margin-top: 12px; padding-top: 12px; }
+.detail .below-summer,
+.about .below-summer {
+  grid-template-rows: 0fr; opacity: 0; transform: translateY(16px);
+  border-color: transparent; margin-top: 0; padding-top: 0;
+}
+/* the short Summer blurb drops away too, leaving just the head above the detail */
+.detail .sect--summer .sect-body { max-height: 0; opacity: 0; margin-top: 0; transform: translateY(16px); }
+
+/* the full Summer detail — collapsed to nothing until detail mode, then it grows
+   to its natural height (grid 0fr→1fr) and scrolls inside the panel. */
+.summer-detail {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows .5s ease, opacity .4s ease;
+}
+.summer-detail > .sd-inner { overflow: hidden; min-height: 0; }
+.detail .summer-detail { grid-template-rows: 1fr; opacity: 1; transition-delay: 0s, .12s; }
+.detail .sd-inner { padding-top: 12px; padding-bottom: 14px; }
+/* fix the detail panel to a constant height anchored at the bottom, so it always
+   starts ~40% down (you scroll to read it) and the outer box never moves while the
+   content crossfades inside — no more jank from the box tracking content height. */
+.corner.detail { height: 60vh; max-height: 60vh; }
+
+/* In detail mode the Summer head pins to the top of the panel while the text
+   scrolls beneath it. The #000 backdrop masks the scrolling text, but because
+   black is the color-dodge identity it renders the same as the bare video — so
+   the header just appears to float. */
+.detail .sect--summer {
+  position: sticky; top: 0; z-index: 2;
+  background: #000;
+  padding-bottom: 9px;
+}
+.summer-detail .wd-sub { font-style: italic; opacity: 0.8; font-size: 12px; line-height: 1.6; margin-bottom: 1.3em; }
+.summer-detail .dp { font-size: 12px; line-height: 1.7; max-width: 46ch; margin-bottom: 1em; }
+.summer-detail .dh { font-size: 12px; font-weight: 700; margin: 1.3em 0 0.5em; }
+.summer-detail .dlist { list-style: none; font-size: 12px; line-height: 1.7; max-width: 46ch; margin-bottom: 1em; }
+.summer-detail .dlist li { position: relative; padding-left: 1.1em; }
+.summer-detail .dlist li::before { content: "•"; position: absolute; left: 0; }
+.summer-detail strong { font-weight: 700; }
+
+/* the €400 line pins to the bottom of the panel while the detail scrolls. Same
+   #000 dodge-mask as the header, so it floats over the bare video. Collapsed to
+   nothing outside detail mode so it adds no space to the normal layout. */
+.summer-foot {
+  position: sticky; bottom: 0; z-index: 2;
+  background: #000;
+  font-size: 12px; font-weight: 700; line-height: 1.4;
+  max-height: 0; opacity: 0; overflow: hidden; padding-top: 0;
+  transition: max-height .4s ease, opacity .4s ease, padding .4s ease;
+}
+.detail .summer-foot { max-height: 4em; opacity: 1; padding-top: 9px; }
+
+/* the extra per-section content, collapsed to nothing until opened */
+.sect-body {
+  max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
+  transition: max-height .55s ease, opacity .4s ease, margin .55s ease;
+}
+.is-open .sect-body { max-height: 60vh; opacity: 1; margin-top: 9px; }
+
+/* paragraphs set as a justified block (flush both edges) — a "box" of text
+   rather than a ragged-right left-aligned column */
+.blurb { max-width: 44ch; font-size: 12px; line-height: 1.7; text-align: justify; }
+
+/* class list — each row uses the same format as the top line (.next) */
+.classes { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.classes li { display: flex; align-items: center; gap: 0.5em; }
+
+/* labelled pill button ("More info") — same burn disc, label always visible */
+.btn {
+  display: inline-flex; align-items: center;
+  height: 1.6em; padding: 0 0.7em; flex: 0 0 auto;
+  background: currentColor; border: 0; border-radius: 999px;
+  color: inherit; text-decoration: none; cursor: pointer;
+  font-family: inherit; font-size: 0.82em;
+}
+.btn span { color: #000; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; }
+
+/* secondary / ghost button — outlined, not filled. The label takes the burn
+   colour instead of black-on-disc. */
+.btn--ghost { background: transparent; border: 1px solid currentColor; }
+.btn--ghost span { color: inherit; }
+/* button row — sits at the foot when the panel is open, collapsed otherwise */
+.actions {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  max-height: 0; opacity: 0; overflow: hidden; margin-top: 0;
+  transition: max-height .5s ease, opacity .4s ease, margin .5s ease;
+}
+.is-open .actions { max-height: 4em; opacity: 1; margin-top: 12px; }
+.detail .actions { max-height: 0; opacity: 0; margin-top: 0; }     /* hidden in Summer detail */
+/* in About mode the button row becomes the pinned header */
+.about .actions {
+  position: sticky; top: 0; z-index: 2; background: #000;
+  max-height: 4em; opacity: 1; margin-top: 0; overflow: visible; padding-bottom: 9px;
+}
+
+/* About mode: collapse everything above the button row, expand the About text */
+.about .sect--summer { max-height: 0; opacity: 0; overflow: hidden; margin: 0; padding: 0; }
+.corner.about { height: 60vh; max-height: 60vh; }
+
+.about-detail {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows .5s ease, opacity .4s ease;
+}
+.about-detail > .ad-inner { overflow: hidden; min-height: 0; }
+.about .about-detail { grid-template-rows: 1fr; opacity: 1; transition-delay: 0s, .12s; }
+.about .ad-inner { padding-top: 12px; padding-bottom: 16px; }
+.about-detail .dp { font-size: 12px; line-height: 1.7; max-width: 46ch; margin-bottom: 1em; }
+.about-detail .about-note { font-size: 11px; line-height: 1.7; max-width: 46ch; margin-bottom: 1em; opacity: 0.78; }
+.about-detail .dfoot-line { font-size: 12px; line-height: 1.6; margin-top: 1.3em; }
+.about-detail strong { font-weight: 700; }
+.about-detail a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* "More info" buttons are part of the open layout — hidden while collapsed */
+.sect-head .btn { display: none; }
+.is-open .sect-head .btn { display: inline-flex; }
+
+/* section 3 head swaps "HH:MM" for the privates line on open; the dot fades out.
+   Kept on one line so the email sits beside "For privates, email me at". */
+.privates-head { flex-wrap: nowrap; white-space: nowrap; }
+.privates-label { display: none; }
+.is-open .time { display: none; }
+.is-open .privates-label { display: inline; }
+.dot { transition: opacity .4s ease; }
+/* removed entirely when open (not just faded) so it leaves no gap before the email */
+.is-open .dot { display: none; }
+.is-open .email { text-decoration: underline; text-underline-offset: 2px; }
+
+/* circular caret link at the end of each line. Inherits the corner's colour +
+   burn blend, so it reads as the same lighter/glowing tone as the text. */
+.cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 1.3em; min-width: 1.3em; flex: 0 0 auto;   /* circle when collapsed, ≤ line height */
+  padding: 0 0.3em; box-sizing: border-box;
+  background: currentColor; border-radius: 999px;     /* FILLED, pill-capable */
+  color: inherit; text-decoration: none; cursor: pointer; overflow: hidden;
+}
+/* "Join" label hidden until hover, then the disc grows into a pill to fit it */
+.cta-label {
+  max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap;
+  color: #000; font-weight: 700; font-size: 0.82em; line-height: 1;  /* matches the .btn label */
+  text-transform: uppercase; letter-spacing: 0.05em;
+  transition: max-width .3s ease, opacity .25s ease;
+}
+.cta:hover .cta-label { max-width: 5em; opacity: 1; }
+/* caret shows on the collapsed circle, then disappears as the pill expands */
+.cta svg {
+  width: 0.62em; height: 0.62em; max-width: 0.62em; display: block; flex: 0 0 auto; overflow: hidden;
+  transition: max-width .3s ease, opacity .2s ease;
+}
+.cta:hover svg { max-width: 0; opacity: 0; }
+.cta svg path {
+  fill: none; stroke: #000; stroke-width: 2;         /* dark chevron reads on the light disc */
+  stroke-linecap: round; stroke-linejoin: round;
+}
+/* when the panel is OPEN every caret sits expanded as a "JOIN" pill; collapsing
+   the panel reverts them to circles that only expand on hover. */
+.is-open .cta .cta-label { max-width: 5em; opacity: 1; }
+.is-open .cta svg { max-width: 0; opacity: 0; }
+
+/* the colon blinks in and out */
+.colon { animation: blink 1.4s steps(1, end) infinite; }
+@keyframes blink {
+  0%, 55%   { opacity: 1; }
+  55.01%, 100% { opacity: 0; }
+}
+
+/* small circle between the time and the next class */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.next { white-space: nowrap; }
+
+/* contact email — inline mailto link, inherits the burn colour */
+.email { color: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.email:hover { text-decoration: underline; }
+
+/* hover swap (collapsed view only): normally the background is softly blurred and
+   the text is crisp. Hovering the text blurs the TEXT and sharpens the BACKGROUND
+   — but hovering a caret/email link is excluded (they just click). Disabled once
+   expanded, so reading the open panel doesn't trigger the swap. */
+body:not(.expanded) .corner:hover:not(:has(.cta:hover)):not(:has(.email:hover)) { filter: blur(3px); }
+body:not(.expanded):has(.corner:hover):not(:has(.cta:hover)):not(:has(.email:hover)) .bg { filter: none; transform: scale(1); }
+
+/* expanded: a touch more blur on the video so the reading panel stays legible */
+body.expanded .bg { filter: blur(22px); }
